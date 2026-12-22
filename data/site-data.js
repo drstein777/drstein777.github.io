@@ -276,6 +276,29 @@ window.SITE_DATA = {
       "loopPoster": "showcase/loops/blast-loop.jpg"
     },
     {
+      "title": "Jello Blocks",
+      "org": "TwoDe Studio",
+      "tag": "Block puzzle",
+      "role": "Hybrid-casual puzzle",
+      "image": "",
+      "icon": "assets/img/games/jelloblocks.jpg",
+      "glyph": "",
+      "tone": "blue",
+      "summary": "Slide soft jelly blocks around a tight board and squeeze each one out through the gate of its color.",
+      "points": [
+        "Pieces bend and wobble as they are dragged, so every move feels physical.",
+        "Tested in several material looks, from glossy jelly to studded bricks."
+      ],
+      "chips": [],
+      "chipsLabel": "",
+      "links": [
+        "Watch the videos | #creatives"
+      ],
+      "tip": "Yes, the wobble is half the fun.",
+      "loop": "showcase/loops/jello-blocks.mp4",
+      "loopPoster": "showcase/loops/jello-blocks.jpg"
+    },
+    {
       "title": "AI-accelerated pipeline",
       "org": "TwoDe Studio",
       "tag": "Claude Code",
@@ -424,16 +447,6 @@ window.SITE_DATA = {
       "poster": "showcase/creatives/jelly-lego.jpg",
       "desc": "30s creative. The same mechanic with a stud material, across levels.",
       "tags": []
-    },
-    {
-      "title": "Traffic Express · Jam melt",
-      "type": "video",
-      "src": "showcase/creatives/satisfying-15s.mp4",
-      "orientation": "portrait",
-      "ratio": "4/5",
-      "poster": "showcase/creatives/satisfying-15s.jpg",
-      "desc": "15s creative. Clear the junction and get every passenger on board.",
-      "tags": []
     }
   ],
   "hero": {
@@ -466,6 +479,12 @@ window.SITE_DATA = {
         "image": "assets/img/games/blastloop.jpg",
         "say": "Blast Loop. I designed the core puzzle mechanics: 500K+ downloads in soft launch.",
         "link": "https://apps.apple.com/app/id6752902961",
+        "label": ""
+      },
+      {
+        "image": "assets/img/games/jelloblocks.jpg",
+        "say": "Jello Blocks. A block puzzle where every piece wobbles.",
+        "link": "",
         "label": ""
       }
     ]

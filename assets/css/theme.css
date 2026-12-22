@@ -248,7 +248,9 @@ html, body { overflow-x: clip; }
 .about-text.solo { max-width: 820px; }
 .edu-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; }
 @media (max-width: 760px) { .edu-grid { grid-template-columns: 1fr; } }
-#creatives .portrait-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; }
+#creatives .portrait-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 860px) { #creatives .portrait-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+@media (max-width: 420px) { #creatives .portrait-grid { grid-template-columns: 1fr; } }
 
 .video-card figcaption h3 { padding: 14px 16px 6px; line-height: 1.25; }
 .video-card figcaption p { margin: 0; padding: 0 16px 16px; font-size: 13px; line-height: 1.45; color: var(--ink-soft); }

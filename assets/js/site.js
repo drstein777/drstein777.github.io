@@ -11,7 +11,7 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const safeUrl = (u) => (/^(https?:|mailto:|tel:|assets\/|showcase\/|[\w-]+\.html|\.?\/?[\w-]+\/)/i.test(u || "") ? u : "#");
+  const safeUrl = (u) => (/^(#[\w-]+$|https?:|mailto:|tel:|assets\/|showcase\/|[\w-]+\.html|\.?\/?[\w-]+\/)/i.test(u || "") ? u : "#");
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
