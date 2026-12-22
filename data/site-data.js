@@ -248,7 +248,9 @@ window.SITE_DATA = {
       "links": [
         "App Store | https://apps.apple.com/app/id6499421924"
       ],
-      "tip": "My biggest launch so far."
+      "tip": "My biggest launch so far.",
+      "loop": "showcase/loops/octopus-feast.mp4",
+      "loopPoster": "showcase/loops/octopus-feast.jpg"
     },
     {
       "title": "Blast Loop",
@@ -269,7 +271,9 @@ window.SITE_DATA = {
       "links": [
         "App Store | https://apps.apple.com/app/id6752902961"
       ],
-      "tip": "Puzzle mechanics are my favourite part of the job."
+      "tip": "Puzzle mechanics are my favourite part of the job.",
+      "loop": "showcase/loops/blast-loop.mp4",
+      "loopPoster": "showcase/loops/blast-loop.jpg"
     },
     {
       "title": "AI-accelerated pipeline",
@@ -342,6 +346,66 @@ window.SITE_DATA = {
   },
   "showcase": [
     {
+      "title": "Octopus Feast · Growth",
+      "type": "video",
+      "src": "showcase/creatives/octopus-feast-growth.mp4",
+      "orientation": "portrait",
+      "ratio": "4/5",
+      "poster": "showcase/creatives/octopus-feast-growth.jpg",
+      "desc": "Start small, eat the shoals, take on the big ones.",
+      "tags": []
+    },
+    {
+      "title": "Octopus Feast · Level up",
+      "type": "video",
+      "src": "showcase/creatives/octopus-feast-levelup.mp4",
+      "orientation": "portrait",
+      "ratio": "4/5",
+      "poster": "showcase/creatives/octopus-feast-levelup.jpg",
+      "desc": "Tentacles grow as you level up.",
+      "tags": []
+    },
+    {
+      "title": "Blast Loop · Clown face",
+      "type": "video",
+      "src": "showcase/creatives/blast-loop-face.mp4",
+      "orientation": "portrait",
+      "ratio": "4/5",
+      "poster": "showcase/creatives/blast-loop-face.jpg",
+      "desc": "Send cubes onto the loop and clear the picture color by color.",
+      "tags": []
+    },
+    {
+      "title": "Blast Loop · Zoom-in variant",
+      "type": "video",
+      "src": "showcase/creatives/small-zoom-in.mp4",
+      "orientation": "portrait",
+      "ratio": "4/5",
+      "poster": "showcase/creatives/small-zoom-in.jpg",
+      "desc": "Cubes ride the conveyor and the worms blast their color.",
+      "tags": []
+    },
+    {
+      "title": "Ant Peak · Rainbow cake",
+      "type": "video",
+      "src": "showcase/creatives/rainbow-cake.mp4",
+      "orientation": "portrait",
+      "ratio": "4/5",
+      "poster": "showcase/creatives/rainbow-cake.jpg",
+      "desc": "Ants take the cake apart, color by color.",
+      "tags": []
+    },
+    {
+      "title": "Ant Peak · Giant ant",
+      "type": "video",
+      "src": "showcase/creatives/ant-peak-giant-ant.mp4",
+      "orientation": "portrait",
+      "ratio": "4/5",
+      "poster": "showcase/creatives/ant-peak-giant-ant.jpg",
+      "desc": "The same mechanic on a rotating 3D model.",
+      "tags": []
+    },
+    {
       "title": "Jello Blocks · Jelly variant",
       "type": "video",
       "src": "showcase/creatives/jelly-solid.mp4",
@@ -369,16 +433,6 @@ window.SITE_DATA = {
       "ratio": "4/5",
       "poster": "showcase/creatives/satisfying-15s.jpg",
       "desc": "15s creative. Clear the junction and get every passenger on board.",
-      "tags": []
-    },
-    {
-      "title": "Blast Loop · Zoom-in variant",
-      "type": "video",
-      "src": "showcase/creatives/small-zoom-in.mp4",
-      "orientation": "portrait",
-      "ratio": "4/5",
-      "poster": "showcase/creatives/small-zoom-in.jpg",
-      "desc": "Cubes ride the conveyor and the worms blast their color.",
       "tags": []
     }
   ],
@@ -440,7 +494,7 @@ window.SITE_DATA = {
   },
   "showVideos": true,
   "creatives": {
-    "heading": "Creatives",
-    "sub": "Video creatives I produced for user acquisition. Click one to play it here."
+    "heading": "Gameplay & creatives",
+    "sub": "Gameplay and user acquisition videos from games I worked on. Click one to play it here."
   }
 };

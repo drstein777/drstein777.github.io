@@ -133,7 +133,7 @@
     $("#work").innerHTML = `<div class="section-inner">
       ${sectionHead("Highlights", "Recent work I'm proudest of.")}
       <div class="cases">${cases.map((c, i) => `<article class="case reveal">
-        <div class="case-art ${c.tone === "dark" ? "dark" : c.tone === "blue" ? "alt" : c.tone === "coral" ? "" : i % 2 ? "alt" : ""}">${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.title)}" loading="lazy">` : c.icon ? `<img class="case-icon" src="${esc(c.icon)}" alt="${esc(c.title)} icon" loading="lazy" width="132" height="132">` : `<i class="bx ${esc(c.glyph || (i % 2 ? "bx-bullseye" : "bx-bus"))}"></i>`}
+        <div class="case-art ${c.tone === "dark" ? "dark" : c.tone === "blue" ? "alt" : c.tone === "coral" ? "" : i % 2 ? "alt" : ""}">${c.loop ? `<video data-loop src="${esc(safeUrl(c.loop))}" poster="${esc(c.loopPoster || "")}" muted loop playsinline preload="none" aria-label="${esc(c.title)} gameplay"></video><img class="case-badge" src="${esc(c.icon)}" alt="" width="64" height="64">` : c.image ? `<img src="${esc(c.image)}" alt="${esc(c.title)}" loading="lazy">` : c.icon ? `<img class="case-icon" src="${esc(c.icon)}" alt="${esc(c.title)} icon" loading="lazy" width="132" height="132">` : `<i class="bx ${esc(c.glyph || (i % 2 ? "bx-bullseye" : "bx-bus"))}"></i>`}
           ${c.tag ? `<span class="case-tag">${esc(c.tag)}</span>` : ""}</div>
         <div class="case-body">
           <div class="case-org">${esc(c.org)}</div>
@@ -280,6 +280,14 @@
     $$("#main > .section").filter((s) => !s.hidden).forEach((s, i) => s.classList.toggle("alt", i % 2 === 1));
   };
 
+  // Gameplay loops in the highlight cards play only while they are on screen.
+  const setupLoops = () => {
+    const vids = $$("video[data-loop]");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { const p = e.target.play(); if (p) p.catch(() => {}); } else e.target.pause(); }), { threshold: 0.35 });
+    vids.forEach((v) => { v.muted = true; io.observe(v); });
+  };
+
   const observeReveals = () => {
     const els = $$(".reveal:not(.in)");
     if (state.rendered || !("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("in")); return; }
@@ -304,6 +312,7 @@
     hideEmptySections(data);
     if (window.Motion) window.Motion.afterRender();
     observeReveals();
+    setupLoops();
     state.rendered = true;
   };
 

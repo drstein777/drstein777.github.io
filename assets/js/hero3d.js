@@ -1,5 +1,5 @@
 /**
- * Hero island: a floating clay island with a small cartoon guide. Hovering (or tapping) things on it makes the guide say a line,
+ * Hero island: a floating clay island with a small cartoon version of Oğuz as the guide. Hovering (or tapping) things on it makes the guide say a line,
  * and the floating icons open store pages or anything else set in the data.
  * Lines, links and icons come from window.Site.data.hero3d (edit them in dev mode). Loaded by site.js only when WebGL is available
  * and the visitor has not asked for reduced motion; without it the hero copy stands on its own.
@@ -169,30 +169,61 @@
   tree(2.5, 1.0, 1.0); tree(-2.6, 1.3, 0.8);
 
   /* ----- the guide ----- */
-  const me = new THREE.Group(); me.position.set(0.15, 1.12, 1.15); me.scale.setScalar(0.62); me.userData = { key: "me", pose: "wave" };
-  const BODY = 0x7c8cff;
-  const body = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 30), clay(BODY)); body.scale.set(1, 1.1, 0.95); me.add(body);
-  const outline = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), new THREE.MeshBasicMaterial({ color: 0x4857d1, side: THREE.BackSide })); me.add(outline);
-  const belly = new THREE.Mesh(new THREE.SphereGeometry(0.62, 28, 20), clay(0xe3e7ff)); belly.position.set(0, -0.42, 0.62); belly.scale.set(1, 1, 0.5); me.add(belly);
-  const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.12, 12, 40), clay(0xffc23d, 0.7)); scarf.rotation.x = Math.PI / 2 + 0.12; scarf.position.set(0, -0.18, 0.02); scarf.scale.set(1, 0.95, 1); me.add(scarf);
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.92, 28, 18, 0, Math.PI * 2, 0, Math.PI / 2), clay(0x33283f, 0.8)); hair.position.set(0, 0.52, -0.02); hair.scale.set(1, 0.68, 0.98); me.add(hair);
-  const fringe = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 10), clay(0x33283f, 0.8)); fringe.position.set(-0.25, 0.95, 0.62); fringe.scale.set(1.3, 0.7, 0.8); fringe.rotation.z = 0.35; me.add(fringe);
-  const face = new THREE.Group(); face.position.set(0, 0.22, 0); me.add(face);
-  const eyes = [-1, 1].map((sx) => { const g = new THREE.Group(); g.position.set(sx * 0.32, 0.12, 0.8); const w = new THREE.Mesh(new THREE.SphereGeometry(0.2, 20, 16), clay(0xffffff, 0.4)); w.scale.set(1, 1.15, 0.6); const p = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 12), clay(0x1d2040, 0.3)); p.position.z = 0.1; const sp = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff })); sp.position.set(0.04, 0.05, 0.2); g.add(w, p, sp); face.add(g); return { g, w, p }; });
-  // glasses and eyebrows
-  [-1, 1].forEach((sx) => { const rg = new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.028, 8, 28), clay(0x2b3550, 0.4)); rg.position.set(sx * 0.32, 0.12, 0.9); face.add(rg); });
-  const bridge = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.1, 6), clay(0x2b3550)); bridge.rotation.z = Math.PI / 2; bridge.position.set(0, 0.15, 0.9); face.add(bridge);
-  const brows = [-1, 1].map((sx) => { const b = new THREE.Mesh(rbox(0.22, 0.05, 0.05, 0.02), clay(0x33283f)); b.position.set(sx * 0.32, 0.46, 0.88); b.rotation.z = sx * -0.14; face.add(b); return b; });
-  [-1, 1].forEach((sx) => { const c = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 12), clay(0xff9fb2)); c.position.set(sx * 0.56, -0.12, 0.68); c.scale.set(1, 0.7, 0.5); face.add(c); });
-  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.024, 8, 18, Math.PI), clay(0x3a2440, 0.6)); smile.rotation.z = Math.PI; smile.position.set(0, -0.04, 0.9); face.add(smile);
-  const mouth = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 12), clay(0x3a2440, 0.6)); mouth.position.set(0, -0.14, 0.86); mouth.scale.set(1.3, 0.45, 0.5); mouth.visible = false; face.add(mouth);
-  // headphones
-  const hp = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.075, 14, 48, Math.PI), clay(0xff6b6b, 0.6)); hp.position.set(0, 0.12, 0); me.add(hp);
-  [-1, 1].forEach((sx) => { const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.2, 24), clay(0xff6b6b, 0.6)); cup.rotation.z = Math.PI / 2; cup.position.set(sx * 1.02, 0.12, 0); me.add(cup); const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 20), clay(0xffd0d0, 0.8)); pad.rotation.z = Math.PI / 2; pad.position.set(sx * 0.93, 0.12, 0); me.add(pad); });
-  const mkArm = (sx) => { const pv = new THREE.Group(); pv.position.set(sx * 0.9, -0.05, 0.05); const a = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 14), clay(BODY)); a.scale.set(1, 2, 1); a.position.y = -0.38; pv.add(a); const h = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 12), clay(0xe3e7ff)); h.position.y = -0.78; pv.add(h); me.add(pv); return pv; };
+  const ME_Y = 1.06;
+  const me = new THREE.Group(); me.position.set(0.15, ME_Y, 1.15); me.scale.setScalar(0.62); me.userData = { key: "me", pose: "wave" };
+  const SKIN = 0xeab48c, HAIR = 0x2b1d18, KNIT = 0x1b1d24;
+  const add = (parent, geo, mat, x, y, z, sx = 1, sy = 1, sz = 1) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); parent.add(m); return m; };
+  const ball = (r, w = 22, h = 16) => new THREE.SphereGeometry(r, w, h);
+  // legs and shoes
+  [-1, 1].forEach((sx) => {
+    add(me, new THREE.CylinderGeometry(0.2, 0.17, 0.5, 18), clay(0x34507a), sx * 0.24, -1.2, 0.02);
+    add(me, ball(0.22), clay(0xf4f4f1, 0.7), sx * 0.25, -1.5, 0.1, 1, 0.55, 1.4);
+  });
+  // black crew-neck sweater
+  const torso = add(me, ball(0.62, 32, 24), clay(KNIT, 0.95), 0, -0.68, 0, 1.05, 0.92, 0.8);
+  const hem = add(me, new THREE.TorusGeometry(0.47, 0.085, 12, 36), clay(0x262932, 0.95), 0, -1.02, 0, 1, 0.8, 1); hem.rotation.x = Math.PI / 2;
+  add(me, new THREE.CylinderGeometry(0.25, 0.3, 0.3, 20), clay(SKIN), 0, -0.26, 0);
+  const collar = add(me, new THREE.TorusGeometry(0.31, 0.075, 12, 32), clay(0x2b2e38, 0.95), 0, -0.24, 0.02); collar.rotation.x = Math.PI / 2 - 0.12;
+  // head: everything on it moves together
+  const head = new THREE.Group(); head.position.set(0, 0.46, 0); me.add(head);
+  const skull = add(head, ball(0.82, 40, 30), clay(SKIN), 0, 0, 0, 0.96, 1.02, 0.93);
+  // short beard shadow along the jaw, up to the ears and over the lip
+  const shadeTex = tex(16, 128, (g) => { const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, "rgba(84,54,42,0)"); gr.addColorStop(0.42, "rgba(84,54,42,.5)"); gr.addColorStop(1, "rgba(84,54,42,.4)"); g.fillStyle = gr; g.fillRect(0, 0, 16, 128); });
+  const shade = new THREE.MeshStandardMaterial({ map: shadeTex, roughness: 1, transparent: true, depthWrite: false });
+  add(head, new THREE.SphereGeometry(0.832, 40, 24, 0, Math.PI, Math.PI * 0.5, Math.PI * 0.44), shade, 0, 0, 0, 0.96, 1.02, 0.93);
+  add(head, ball(0.2), new THREE.MeshStandardMaterial({ color: 0x54362a, roughness: 1, transparent: true, opacity: 0.34, depthWrite: false }), 0, -0.19, 0.655, 1.05, 0.2, 0.45);
+  // ears, with a small gold hoop in the left one
+  [-1, 1].forEach((sx) => { add(head, ball(0.16), clay(SKIN), sx * 0.79, -0.04, -0.02, 0.5, 1, 0.8); add(head, ball(0.08), clay(0xd4966f), sx * 0.85, -0.04, 0.02, 0.4, 1, 0.8); });
+  const hoop = add(head, new THREE.TorusGeometry(0.065, 0.02, 10, 22), new THREE.MeshStandardMaterial({ color: 0xffc94d, emissive: 0xb87a10, emissiveIntensity: 0.35, roughness: 0.25, metalness: 0.5 }), 0.85, -0.23, 0.03); hoop.rotation.y = Math.PI / 2 - 0.5;
+  // short dark hair: tight sides and back, textured top pushed a little forward
+  const hairM = clay(HAIR, 0.9);
+  const cap = add(head, new THREE.SphereGeometry(0.87, 36, 22, 0, Math.PI * 2, 0, Math.PI * 0.45), hairM, 0, 0.04, -0.05, 0.97, 1, 0.95); cap.rotation.x = -0.36;
+  const nape = add(head, new THREE.SphereGeometry(0.85, 30, 20, Math.PI, Math.PI, Math.PI * 0.3, Math.PI * 0.36), hairM, 0, 0.02, -0.02, 0.97, 1, 0.95);
+  // locks: [x, y, z, lean]; long flat tufts combed forward, slightly uneven at the hairline
+  [[-0.5, 0.6, 0.38, 0.5], [-0.33, 0.67, 0.47, 0.28], [-0.14, 0.71, 0.52, 0.1], [0.06, 0.72, 0.53, -0.1], [0.26, 0.69, 0.49, -0.26], [0.45, 0.62, 0.4, -0.46],
+   [-0.42, 0.76, 0.14, 0.42], [-0.21, 0.84, 0.2, 0.2], [0.02, 0.87, 0.22, -0.04], [0.24, 0.84, 0.19, -0.22], [0.43, 0.76, 0.13, -0.42], [-0.2, 0.88, -0.12, 0.2], [0.06, 0.9, -0.12, 0], [0.28, 0.86, -0.14, -0.26]]
+    .forEach(([x, y, z, lean], i) => { const h = add(head, ball(0.2, 14, 10), hairM, x, y - 0.03, z, 0.62, 0.42, 1.35); h.rotation.set(0.62 - (z < 0.3 ? 0.35 : 0) + (i % 3) * 0.06, -lean * 0.35, lean); });
+  [-1, 1].forEach((sx) => add(head, ball(0.12, 14, 10), hairM, sx * 0.74, 0.16, 0.16, 0.4, 1.5, 0.75)); // sideburns
+  const face = new THREE.Group(); head.add(face);
+  const eyes = [-1, 1].map((sx) => {
+    const g = new THREE.Group(); g.position.set(sx * 0.29, 0.07, 0.66);
+    const w = add(g, ball(0.155), clay(0xffffff, 0.4), 0, 0, 0, 1, 1.15, 0.6), p = add(g, ball(0.09), clay(0x3b2216, 0.3), 0, 0, 0.075);
+    const sp = add(g, ball(0.024, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }), 0.032, 0.04, 0.155);
+    face.add(g); return { g, w, p, sp };
+  });
+  const BROW_Y = 0.31;
+  const brows = [-1, 1].map((sx) => { const b = add(face, rbox(0.29, 0.088, 0.06, 0.03), clay(HAIR), sx * 0.29, BROW_Y, 0.74); b.rotation.set(-0.25, sx * 0.3, sx * 0.02); return b; });
+  add(face, ball(0.1), clay(0xe0a27a), 0, -0.06, 0.8, 0.85, 1.05, 0.9); // nose
+  const smile = add(face, new THREE.TorusGeometry(0.14, 0.024, 8, 18, Math.PI), clay(0x7a3a33, 0.6), 0, -0.24, 0.735); smile.rotation.set(0.25, 0, Math.PI);
+  const mouth = add(face, ball(0.1, 16, 12), clay(0x5b2420, 0.6), 0, -0.31, 0.72, 1.3, 0.45, 0.5); mouth.visible = false;
+  const mkArm = (sx) => {
+    const pv = new THREE.Group(); pv.position.set(sx * 0.56, -0.44, 0.06);
+    add(pv, ball(0.18, 18, 14), clay(KNIT, 0.95), 0, -0.3, 0, 1, 1.95, 1);
+    add(pv, new THREE.CylinderGeometry(0.15, 0.15, 0.09, 16), clay(0x262932, 0.95), 0, -0.58, 0);
+    add(pv, ball(0.155, 16, 12), clay(SKIN), 0, -0.7, 0); me.add(pv); return pv;
+  };
   const armL = mkArm(-1), armR = mkArm(1);
-  [-1, 1].forEach((sx) => { const f = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), clay(0xff6b6b, 0.7)); f.position.set(sx * 0.38, -1.05, 0.2); f.scale.set(1, 0.6, 1.3); me.add(f); });
-  const headAnchor = new THREE.Object3D(); headAnchor.position.set(0, 1.55, 0); me.add(headAnchor);
+  const headAnchor = new THREE.Object3D(); headAnchor.position.set(0, 1.5, 0); me.add(headAnchor);
   island.add(me); props.push(me); blob(0.15, 1.15, 1.5, 1.2);
 
   /* ----- floating icons (games) ----- */
@@ -315,7 +346,7 @@
   /* ---------- loop ---------- */
   const lerp = (a, b, k) => a + (b - a) * Math.min(1, k);
   const v = new THREE.Vector3(), v2 = new THREE.Vector3();
-  const ARM = { idle: [-0.28, 0.28], wave: [-0.3, 2.7], pointL: [-2.0, 0.28], pointR: [-0.28, 2.0] };
+  const ARM = { idle: [-0.28, 0.28], wave: [-0.3, 2.4], pointL: [-2.0, 0.28], pointR: [-0.28, 2.0] };
   const g = { x: 0, y: 0 }, arm = { l: -0.28, r: 0.28 };
   let t = 0, last = performance.now(), blinkAt = 2, raf = 0, tiltX = 0, tiltY = 0, first = true;
 
@@ -354,13 +385,13 @@
     gx = Math.max(-1, Math.min(1, gx)); gy = Math.max(-1, Math.min(1, gy));
     g.x = lerp(g.x, gx, dt * 7); g.y = lerp(g.y, gy, dt * 7);
     hop = Math.min(1, hop + dt * 2.6);
-    me.position.y = 1.12 + Math.sin(t * 1.7) * 0.03 + Math.sin(hop * Math.PI) * 0.18; me.rotation.y = g.x * 0.5; me.rotation.x = g.y * 0.2;
-    body.scale.set(1, 1.1 + Math.sin(t * 1.7) * 0.014, 0.95); outline.scale.set(body.scale.x * 1.045, body.scale.y * 1.045, body.scale.z * 1.045);
-    eyes.forEach((e) => { e.p.position.x = g.x * 0.07; e.p.position.y = -g.y * 0.07; });
-    if (t > blinkAt) { eyes.forEach((e) => (e.w.scale.y = 0.12)); if (t > blinkAt + 0.12) { eyes.forEach((e) => (e.w.scale.y = 1.15)); blinkAt = t + 2.2 + Math.random() * 3; } }
+    me.position.y = ME_Y + Math.sin(t * 1.7) * 0.03 + Math.sin(hop * Math.PI) * 0.18; me.rotation.y = g.x * 0.5; me.rotation.x = g.y * 0.2;
+    torso.scale.y = 0.92 + Math.sin(t * 1.7) * 0.014; head.position.y = 0.46 + Math.sin(t * 1.7) * 0.008; head.rotation.set(g.y * 0.12, g.x * 0.25, 0);
+    eyes.forEach((e) => { e.p.position.x = g.x * 0.05; e.p.position.y = -g.y * 0.05; e.sp.position.x = 0.032 + g.x * 0.05; e.sp.position.y = 0.04 - g.y * 0.05; });
+    if (t > blinkAt) { eyes.forEach((e) => e.g.scale.setY(0.12)); if (t > blinkAt + 0.12) { eyes.forEach((e) => e.g.scale.setY(1)); blinkAt = t + 2.2 + Math.random() * 3; } }
     smile.visible = !guide.talking; mouth.visible = guide.talking;
-    mouth.scale.y = lerp(mouth.scale.y, 0.5 + Math.abs(Math.sin(t * 17)) * 0.9, dt * 20);
-    brows.forEach((b) => { b.position.y = lerp(b.position.y, 0.46 + (guide.talking ? 0.05 + Math.sin(t * 9) * 0.015 : 0), dt * 10); });
+    mouth.scale.y = lerp(mouth.scale.y, 0.4 + Math.abs(Math.sin(t * 17)) * 0.5, dt * 20);
+    brows.forEach((b) => { b.position.y = lerp(b.position.y, BROW_Y + (guide.talking ? 0.05 + Math.sin(t * 9) * 0.015 : 0), dt * 10); });
     let pose = guide.pose;
     if (pose === "point") { let left = false; if (hovered) { v2.setFromMatrixPosition(hovered.matrixWorld).project(cam); left = (v2.x * 0.5 + 0.5) * W < csx; } pose = left ? "pointL" : "pointR"; }
     const P = ARM[pose] || ARM.idle;
