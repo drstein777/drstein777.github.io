@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oğuz Gündoğdu CV</title>
+  <meta name="robots" content="noindex">
+  <style>
+    @page { size: A4; margin: 12mm 14mm; }
+    :root { --blue: #1f6fd1; --navy: #1a3f9c; --ink: #1c1c1c; --muted: #666; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Calibri", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 10.4pt; line-height: 1.42; color: var(--ink); background: #f2f3f5; }
+    .page { max-width: 190mm; margin: 0 auto; padding: 12mm 0; background: #fff; }
+    @media screen { .page { margin: 20px auto; padding: 14mm 15mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); } }
+    @media print { body { background: #fff; } .page { padding: 0; max-width: none; margin: 0; box-shadow: none; } }
+    h1 { margin: 0; font-size: 24pt; letter-spacing: .3px; }
+    .headline { margin-top: 2px; color: var(--blue); font-size: 11pt; }
+    .contact { margin-top: 3px; color: var(--muted); font-size: 9.2pt; }
+    .contact a { color: var(--blue); }
+    .stats { display: flex; margin: 10px 0 4px; background: #e8f1fb; padding: 7px 0; }
+    .stats div { flex: 1; text-align: center; }
+    .stats b { display: block; color: var(--navy); font-size: 12pt; }
+    .stats span { font-size: 7.8pt; color: var(--muted); }
+    h2 { margin: 15px 0 6px; padding-top: 8px; border-top: 1.5px solid var(--blue); color: var(--navy); font-size: 11.5pt; text-transform: uppercase; letter-spacing: .3px; }
+    p { margin: 0; }
+    .skill { margin: 1px 0; } .skill b { color: var(--blue); }
+    .job { margin-bottom: 7px; } .job h3, .job .meta { break-after: avoid; } li { break-inside: avoid; }
+    .job h3 { margin: 0; color: var(--blue); font-size: 10.8pt; }
+    .meta { color: var(--muted); font-style: italic; font-size: 9.2pt; margin-bottom: 2px; }
+    ul { margin: 2px 0 0; padding-left: 5mm; } li { margin: 1px 0; }
+    .edu b { color: var(--blue); }
+    .actions { text-align: center; padding: 14px; font: 14px system-ui; } @media print { .actions { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="actions">Generated from <code>data/site-data.js</code>. <button onclick="print()">Print / Save as PDF</button></div>
+  <main class="page" id="cv"></main>
+  <script src="data/site-data.js"></script>
+  <script>
+    const d = window.SITE_DATA, p = d.profile, esc = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const li = (u) => { let s = (u || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""); try { s = decodeURIComponent(s); } catch (e) { /* keep */ } return s; };
+    const linkedin = (p.social || []).find((s) => /linkedin/i.test(s.label));
+    document.title = `${p.name} CV`;
+    document.getElementById("cv").innerHTML = `
+      <h1>${esc(p.name.toUpperCase())}</h1>
+      <div class="headline">${esc((d.cv || {}).headline || p.title)}</div>
+      <div class="contact">${esc(p.location)} • <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>${p.showPhone && p.phone ? ` • ${esc(p.phone)}` : ""}${linkedin ? ` • <a href="${esc(linkedin.url)}">LinkedIn: ${esc(li(linkedin.url).split("/").pop())}</a>` : ""}${(d.cv || {}).portfolio ? ` • <a href="${esc(d.cv.portfolio)}">Portfolio</a>` : ""}</div>
+      <div class="stats">${(d.stats || []).filter((s) => /^\d/.test(s.value)).map((s) => `<div><b>${esc(s.value.replace("wks", "weeks"))}</b><span>${esc(s.label)}</span></div>`).join("")}</div>
+      <h2>Professional summary</h2><p>${esc((d.cv || {}).summary)}</p>
+      <h2>Technical expertise</h2>${(d.skills || []).map((g) => `<p class="skill"><b>${esc(g.group)}:</b> ${esc((g.items || []).join(", "))}</p>`).join("")}
+      <h2>Professional experience</h2>${(d.experience || []).map((j) => `<div class="job"><h3>${esc(j.role)}</h3>
+        <div class="meta">${esc(j.company)}${j.place ? `, ${esc(j.place)}` : ""}${j.kind && j.kind !== "Full-time" ? ` — ${esc(j.kind)}` : ""} | ${esc(j.period)}</div>
+        <ul>${(j.bullets || []).map((b) => `<li>${/unannounced/i.test(b) ? `<b>${esc(b)}</b>` : esc(b)}</li>`).join("")}</ul></div>`).join("")}
+      <h2>Education & languages</h2>
+      ${(d.education || []).map((e) => `<p class="edu"><b>${esc(e.title)}</b> — ${esc([e.org, e.detail && e.detail, e.year].filter(Boolean).join(" | "))}</p>`).join("")}
+      <p class="edu">${(d.languages || []).map((l) => `<b>${esc(l.name)}:</b> ${esc(l.level)}`).join(" &nbsp;|&nbsp; ")}</p>`;
+  </script>
+</body>
+</html>
