@@ -22,7 +22,7 @@ window.SITE_DATA = {
     "social": [
       {
         "label": "LinkedIn",
-        "url": "https://www.linkedin.com/in/o%C4%9Fuz-g%C3%BCndo%C4%9Fdu-88b547178",
+        "url": "https://www.linkedin.com/in/oguz-gundogdu",
         "icon": "bxl-linkedin"
       }
     ],
@@ -83,7 +83,7 @@ window.SITE_DATA = {
       "role": "Game Developer & Designer",
       "company": "TwoDe Studio (Rollic)",
       "place": "Istanbul",
-      "period": "2023 – Present",
+      "period": "2024 – Present",
       "kind": "Full-time",
       "summary": "Full ideation-to-production lifecycle with Rollic: pitching, Unity development, CPI creatives, LiveOps and Remote Config.",
       "highlights": [

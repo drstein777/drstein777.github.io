@@ -44,7 +44,7 @@
     document.getElementById("cv").innerHTML = `
       <h1>${esc(p.name.toUpperCase())}</h1>
       <div class="headline">${esc((d.cv || {}).headline || p.title)}</div>
-      <div class="contact">${esc(p.location)} • <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>${p.showPhone && p.phone ? ` • ${esc(p.phone)}` : ""}${linkedin ? ` • <a href="${esc(linkedin.url)}">LinkedIn: ${esc(li(linkedin.url).split("/").pop())}</a>` : ""}${(d.cv || {}).portfolio ? ` • <a href="${esc(d.cv.portfolio)}">Portfolio</a>` : ""}</div>
+      <div class="contact">${esc(p.location)} • <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>${p.showPhone && p.phone ? ` • ${esc(p.phone)}` : ""}${linkedin ? ` • <a href="${esc(linkedin.url)}">${esc(li(linkedin.url))}</a>` : ""}${(d.cv || {}).portfolio ? ` • <a href="${esc(d.cv.portfolio)}">Portfolio</a>` : ""}</div>
       <div class="stats">${(d.stats || []).filter((s) => /^\d/.test(s.value)).map((s) => `<div><b>${esc(s.value.replace("wks", "weeks"))}</b><span>${esc(s.label)}</span></div>`).join("")}</div>
       <h2>Professional summary</h2><p>${esc((d.cv || {}).summary)}</p>
       <h2>Technical expertise</h2>${(d.skills || []).map((g) => `<p class="skill"><b>${esc(g.group)}:</b> ${esc((g.items || []).join(", "))}</p>`).join("")}
